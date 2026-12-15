@@ -1,0 +1,6 @@
+{
+  "name": "Movie Love",
+  "description": "Movie Love — Premium cinematic movie and TV series discovery and streaming platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

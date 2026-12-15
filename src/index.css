@@ -1,0 +1,98 @@
+@import "tailwindcss";
+@import "swiper/css";
+@import "swiper/css/navigation";
+@import "swiper/css/pagination";
+@import "swiper/css/effect-fade";
+
+@theme {
+  --font-display: "Oswald", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #050505;
+  --color-charcoal: #101010;
+  --color-surface: #171717;
+  --color-gold: #D8B447;
+  --color-action: #087CF0;
+  --color-crimson: #E32636;
+  --color-muted: #AFAFAF;
+}
+
+@layer base {
+  html {
+    background-color: #050505;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #050505;
+    color: #ffffff;
+    letter-spacing: 0.01em;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, .font-cinema {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Cinematic hero background slow zoom */
+@keyframes cinemaZoom {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.07);
+  }
+}
+
+.animate-cinema-zoom {
+  animation: cinemaZoom 12s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Custom Swiper styling for dark premium cinema look */
+.movie-love-swiper .swiper-pagination-bullet {
+  background: rgba(255, 255, 255, 0.35);
+  opacity: 1;
+  width: 24px;
+  height: 3px;
+  border-radius: 2px;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), background-color 200ms ease;
+}
+
+.movie-love-swiper .swiper-pagination-bullet-active {
+  background: #D8B447;
+  width: 38px;
+}
+
+.movie-love-swiper .swiper-button-prev,
+.movie-love-swiper .swiper-button-next {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cinema-zoom {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
